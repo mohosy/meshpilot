@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meshpilot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Meshpilot</h1>
+      <p>Swarm-formation command center with spring dynamics, separation control, and obstacle avoidance.</p>
+    </header>
+
+    <section class="controls">
+      <label>Agents <input id="agents" type="range" min="15" max="120" value="42" /></label>
+      <label>Stiffness <input id="stiffness" type="range" min="1" max="100" value="48" /></label>
+      <label>Damping <input id="damping" type="range" min="70" max="99" value="90" /></label>
+      <label>
+        Formation
+        <select id="formation">
+          <option value="circle">Circle</option>
+          <option value="v">V-Shape</option>
+          <option value="lattice">Lattice</option>
+          <option value="spiral">Spiral</option>
+        </select>
+      </label>
+      <label>
+        Obstacle
+        <input id="obstacle" type="checkbox" checked />
+      </label>
+      <button id="reset">Reset Swarm</button>
+      <button id="pause">Pause</button>
+      <span id="status">Running</span>
+    </section>
+
+    <canvas id="stage" width="1280" height="680"></canvas>
+    <section id="metrics" class="metrics"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
